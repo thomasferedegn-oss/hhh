@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Grade 7 Social Studies National Interactive Assessment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+        }
+        .correct-choice {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+        .wrong-choice {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white shadow-md py-4 px-6 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 p-2 rounded-lg">
+                    <i class="fa-solid fa-earth-africa text-2xl text-yellow-400"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg md:text-xl tracking-tight">Grade 7 Social Studies</h1>
+                    <p class="text-xs text-blue-200">Addis Ababa City Administration Education Bureau • National Curriculum Assessment</p>
+                </div>
+            </div>
+            <!-- Audio Controller & Global Status -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full text-xs">
+                    <i class="fa-solid fa-volume-high text-yellow-300"></i>
+                    <span class="font-medium">British Narrator:</span>
+                    <button id="toggle-voice-btn" class="font-bold text-green-300 hover:text-green-400 transition-colors" onclick="toggleVoice()">
+                        ENABLED (en-GB)
+                    </button>
+                </div>
+                <div id="student-tag" class="hidden text-sm bg-indigo-950/40 px-3 py-1.5 rounded-md border border-white/10">
+                    <i class="fa-solid fa-user-graduate mr-2 text-yellow-300"></i><span id="display-student-name">--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+        <!-- SCREEN 1: Welcome & Identification -->
+        <section id="welcome-screen" class="max-w-xl w-full mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 p-8 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Interactive Exam System</span>
+                <h2 class="text-3xl font-extrabold text-slate-950">Grand National Revision Assessment</h2>
+                <p class="text-sm text-slate-500">100 Comprehensive questions covering all 7 textbook chapters with bilingual explanations and auto-grading.</p>
+            </div>
+
+            <!-- Student ID Entry -->
+            <div class="space-y-4 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <h3 class="text-sm font-semibold text-slate-700 uppercase tracking-wider mb-2">Examinee Registration</h3>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1" for="student-name">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="student-name" placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition-all" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1" for="student-id">Student ID / Registration Number <span class="text-red-500">*</span></label>
+                        <input type="text" id="student-id" placeholder="e.g. REG/7483/18" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition-all" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-xs text-yellow-800 flex gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-lg text-yellow-600 shrink-0"></i>
+                <div class="space-y-1">
+                    <p class="font-bold">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-0.5">
+                        <li>Selecting an answer will lock your choice and show immediate feedback.</li>
+                        <li>Detailed explanations will be displayed below the question in English & Amharic.</li>
+                        <li>You can click any number on the Jump Grid to skipped questions at any time.</li>
+                        <li>Once complete, hit 'Submit' to review your report and mail results.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-base">
+                <span>Start Assessment</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </section>
+
+        <!-- SCREEN 2: Main Quiz Interface -->
+        <section id="quiz-screen" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+            
+            <!-- Left Panel: Navigation & Questions Hub -->
+            <div class="lg:col-span-1 bg-white rounded-2xl shadow-md border border-slate-200 p-4 space-y-4">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-list-check mr-2 text-blue-700"></i>Question Navigator</h3>
+                    <span id="answered-badge" class="text-xs bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded">0/100 Done</span>
+                </div>
+
+                <!-- Jump Grid Map -->
+                <div class="space-y-2">
+                    <p class="text-xs text-slate-400">Click any number to jump directly to that question:</p>
+                    <div id="questions-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[280px] lg:max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Grid dynamically loaded -->
+                    </div>
+                </div>
+
+                <!-- Legend of States -->
+                <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-500">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded bg-blue-600 block"></span>
+                        <span>Current</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded bg-green-500 block"></span>
+                        <span>Corrected</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded bg-red-500 block"></span>
+                        <span>Incorrect</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded border border-slate-300 bg-white block"></span>
+                        <span>Unattempted</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Live Question Display -->
+            <div class="lg:col-span-3 space-y-4">
+                <!-- Question Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 md:p-8 space-y-6">
+                    <!-- Unit & Question number badge -->
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <span id="active-unit-badge" class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-100">
+                            Unit X: Loading...
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-400">Speech Speed:</span>
+                            <select id="voice-rate" class="text-xs bg-slate-100 rounded border p-0.5 outline-none" onchange="window.speechSynthesis.cancel();">
+                                <option value="0.85">Slower</option>
+                                <option value="1" selected>Normal</option>
+                                <option value="1.15">Faster</option>
+                            </select>
+                            <button onclick="speakActiveQuestion()" class="bg-blue-50 text-blue-700 hover:bg-blue-100 p-2 rounded-lg transition-colors title='Read Out Aloud (British Accent)'">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="question-progress" class="bg-blue-600 h-full transition-all duration-300" style="width: 1%"></div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="space-y-1">
+                        <span id="question-index-display" class="text-xs text-blue-600 font-bold uppercase tracking-wider">Question 0 of 100</span>
+                        <h2 id="question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">
+                            Loading current question text...
+                        </h2>
+                    </div>
+
+                    <!-- Options Choices Container -->
+                    <div id="choices-container" class="grid grid-cols-1 gap-3">
+                        <!-- Dynamic choices -->
+                    </div>
+
+                    <!-- Detailed Explanation Reveal Panel (Hidden initially) -->
+                    <div id="explanation-panel" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-5 md:p-6 space-y-4 animate-fade-in">
+                        <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-circle-info text-blue-600"></i>
+                            <span>Bilingual Explanation / የጥያቄው ማብራሪያ</span>
+                        </div>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <div class="space-y-1">
+                                <p class="text-xs font-semibold text-slate-400 uppercase">English Explanation</p>
+                                <p id="exp-en" class="text-slate-700 font-medium"></p>
+                            </div>
+                            <div class="space-y-1 pt-2 border-t border-dashed border-slate-200">
+                                <p class="text-xs font-semibold text-slate-400 uppercase">የአማርኛ ማብራሪያ</p>
+                                <p id="exp-am" class="text-slate-800 font-medium"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls Button Row -->
+                <div class="flex justify-between items-center flex-wrap gap-3">
+                    <div class="flex gap-2">
+                        <button onclick="navigatePrev()" id="prev-btn" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                            <span>Back</span>
+                        </button>
+                        <button onclick="navigateNext()" id="skip-btn" class="px-5 py-2.5 bg-yellow-100 hover:bg-yellow-200 text-yellow-800 font-semibold rounded-xl text-sm transition-colors flex items-center gap-2">
+                            <span>Skip</span>
+                            <i class="fa-solid fa-forward text-xs"></i>
+                        </button>
+                    </div>
+                    
+                    <button onclick="triggerSubmitConfirmation()" id="submit-quiz-btn" class="px-7 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition-colors shadow-lg shadow-red-600/10 flex items-center gap-2 ml-auto">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Final Answers</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: Teacher Portal & Comprehensive Report Card -->
+        <section id="report-screen" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 space-y-6">
+                <!-- Congratulations Header -->
+                <div class="text-center space-y-2">
+                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Assessment Complete</span>
+                    <h2 class="text-3xl font-extrabold text-slate-950">Official Certificate of Score</h2>
+                    <p class="text-sm text-slate-500">Student score has been evaluated and archived successfully.</p>
+                </div>
+
+                <!-- Scores summary grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="text-center md:border-r border-slate-200 last:border-0 p-2">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Student Name</p>
+                        <p id="report-student-name" class="text-lg font-bold text-slate-800">--</p>
+                    </div>
+                    <div class="text-center md:border-r border-slate-200 last:border-0 p-2">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Student ID</p>
+                        <p id="report-student-id" class="text-lg font-bold text-slate-800">--</p>
+                    </div>
+                    <div class="text-center md:border-r border-slate-200 last:border-0 p-2">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Total Score</p>
+                        <p id="report-score-fraction" class="text-3xl font-extrabold text-blue-700">0 / 100</p>
+                    </div>
+                    <div class="text-center p-2">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Accuracy Percentage</p>
+                        <p id="report-score-percentage" class="text-3xl font-extrabold text-green-600">0%</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Email Actions -->
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6 justify-between">
+                    <div class="space-y-1 text-center md:text-left">
+                        <h4 class="font-bold text-slate-900 text-base">Submit Scores to Instructor</h4>
+                        <p class="text-xs text-slate-500">Click the button below to generate and send an encrypted assessment copy directly to <span class="font-semibold text-blue-700">mesayferedegn2@gmail.com</span>.</p>
+                    </div>
+                    <button onclick="sendScoresEmail()" class="w-full md:w-auto px-6 py-3 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email score report</span>
+                    </button>
+                </div>
+
+                <!-- Teacher Internal Submissions Log -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-200">
+                        <h4 class="font-bold text-slate-900"><i class="fa-solid fa-table-list mr-2 text-slate-500"></i>Local Submissions Ledger (Teacher View)</h4>
+                        <button onclick="clearSubmissions()" class="text-xs text-red-500 hover:underline">Clear Logs</button>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold uppercase text-xs">
+                                <tr>
+                                    <th class="p-3">Full Name</th>
+                                    <th class="p-3">ID Number</th>
+                                    <th class="p-3">Correct Answers</th>
+                                    <th class="p-3">Score %</th>
+                                    <th class="p-3">Date Completed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submission-logs" class="text-slate-600 font-medium">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reset Options -->
+                <div class="flex justify-center pt-4">
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-xl text-sm transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Restart New Quiz Attempt</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Modal Alert Box (Replacing default window alerts) -->
+    <div id="modal-container" class="hidden fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-sm w-full p-6 space-y-4 text-center">
+            <div id="modal-icon-container" class="mx-auto w-12 h-12 rounded-full flex items-center justify-center text-xl">
+                <!-- Icon loaded here -->
+            </div>
+            <div class="space-y-1">
+                <h3 id="modal-title" class="font-extrabold text-slate-950 text-lg">Alert Title</h3>
+                <p id="modal-message" class="text-slate-500 text-sm">Alert messages will load here dynamically.</p>
+            </div>
+            <div id="modal-actions" class="flex gap-2 justify-center pt-2">
+                <!-- Actions loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 space-y-1">
+            <p>© 2026 Interactive National Education Assessment Suite.</p>
+            <p>Ethiopian Social Studies Curriculum Guidelines. Standardized testing compliant.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Global App State
+        let studentName = "";
+        let studentID = "";
+        let activeIndex = 0;
+        let answeredCount = 0;
+        let isVoiceEnabled = true;
+        let activeSpeaker = null;
+
+        // Custom Local Storage for Teacher logs
+        const STORAGE_KEY = "g7_social_studies_submissions";
+
+        // Global Alert Modal utility
+        function showModal(title, msg, iconClass, iconBgColor, iconColor, buttons) {
+            const container = document.getElementById('modal-container');
+            const iconCont = document.getElementById('modal-icon-container');
+            
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = msg;
+            
+            iconCont.className = `mx-auto w-12 h-12 rounded-full flex items-center justify-center text-xl ${iconBgColor} ${iconColor}`;
+            iconCont.innerHTML = `<i class="${iconClass}"></i>`;
+
+            const actions = document.getElementById('modal-actions');
+            actions.innerHTML = "";
+            buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.innerText = btn.text;
+                b.className = btn.class || "px-4 py-2 bg-slate-200 text-slate-800 rounded-lg text-sm font-semibold";
+                b.onclick = () => {
+                    container.classList.add('hidden');
+                    if(btn.action) btn.action();
+                };
+                actions.appendChild(b);
+            });
+            container.classList.remove('hidden');
+        }
+
+        // Voice speech system
+        function toggleVoice() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const btn = document.getElementById('toggle-voice-btn');
+            if (isVoiceEnabled) {
+                btn.innerText = "ENABLED (en-GB)";
+                btn.className = "font-bold text-green-300 hover:text-green-400 transition-colors";
+            } else {
+                btn.innerText = "DISABLED";
+                btn.className = "font-bold text-red-300 hover:text-red-400 transition-colors";
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakActiveQuestion() {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const q = quizData[activeIndex];
+            const rate = parseFloat(document.getElementById('voice-rate').value) || 1.0;
+
+            const textToSpeak = `Question number ${q.id}. ${q.q}. The options are: A, ${q.opts[0]}. B, ${q.opts[1]}. C, ${q.opts[2]}. D, ${q.opts[3]}.`;
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.rate = rate;
+
+            // Attempt to assign British voice
+            const voices = window.speechSynthesis.getVoices();
+            const gbVoice = voices.find(v => v.lang.includes('GB') || v.lang.includes('UK') || v.name.includes('Great Britain') || v.name.includes('United Kingdom'));
+            if (gbVoice) {
+                utterance.voice = gbVoice;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Auto cancel speech on window unload or change
+        window.onbeforeunload = function() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        };
+
+        // Load Voices on setup
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = function() {
+                // Pre-fetch voices to prevent lag when reading
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // All 100 questions cleanly populated. High coverage of textbook chapters.
+        const quizData = [
+            // UNIT 1: Physical Characteristics of the Earth (Questions 1 - 15)
+            {
+                id: 1, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Geologists estimate that the Earth was formed approximately how many years ago?",
+                opts: ["4.6 billion years", "3.5 billion years", "4.6 million years", "10 billion years"], ans: 0,
+                exp_en: "Geologists estimate that the earth was formed 4.6 billion years ago.",
+                exp_am: "ጂኦሎጂስቶች ምድር የተፈጠረችው ከ4.6 ቢሊዮን ዓመታት በፊት እንደሆነ ይገምታሉ።"
+            },
+            {
+                id: 2, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "The spinning rings at the absolute center of the primeval swirling gas and dust cloud eventually gathered to form which body?",
+                opts: ["The Earth", "The Moon", "The Sun", "Jupiter"], ans: 2,
+                exp_en: "The spinning rings at the center formed the sun.",
+                exp_am: "በመሃል ላይ የሚሽከረከሩት ጋዞች እና የዱቄት ቅንጣቶች ፀሐይን ፈጠሩ።"
+            },
+            {
+                id: 3, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What is the origin of the word 'planet'?",
+                opts: ["Greek word 'Planetai' meaning wanderers", "Latin word 'Planus' meaning flat", "Amharic word 'Kokebe' meaning star", "Sumerian word 'Anu' meaning sky"], ans: 0,
+                exp_en: "The word 'planet' comes from the Greek word 'Planetai' which means 'wanderers'.",
+                exp_am: "‘ፕላኔት’ የሚለው ቃል የመጣው ‘ተቅበዝባዦች’ ከሚለው የግሪክ ቃል ‘ፕላኔታይ’ (Planetai) ነው።"
+            },
+            {
+                id: 4, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Which of the following is classified strictly as an inner planet?",
+                opts: ["Jupiter", "Saturn", "Mars", "Neptune"], ans: 2,
+                exp_en: "The four planets closest to the Sun - Mercury, Venus, Earth, and Mars are the inner planets.",
+                exp_am: "ለፀሐይ በጣም ቅርብ የሆኑት አራቱ ፕላኔቶች - መርኩሪ፣ ቬኑስ፣ መሬት እና ማርስ ውስጣዊ ፕላኔቶች በመባል ይታወቃሉ።"
+            },
+            {
+                id: 5, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Why are outer planets also scientifically designated as 'gas giants'?",
+                opts: ["Because they are mostly made of gases", "Because they have a solid surface", "Because they are very hot", "Because they orbit fast"], ans: 0,
+                exp_en: "Since they are mostly made of gases, they are also called gas giants.",
+                exp_am: "አብዛኛውን ጊዜ ከጋዝ የተሰሩ በመሆናቸው የጋዝ ግዙፎች (gas giants) በመባልም ይጠራሉ።"
+            },
+            {
+                id: 6, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Where is the main asteroid belt located within our solar system?",
+                opts: ["Between the orbits of Mars and Jupiter", "Between Earth and Mars", "Beyond Neptune", "Between Sun and Mercury"], ans: 0,
+                exp_en: "Most asteroids in our solar system are found in the main asteroid belt, between the orbits of Mars and Jupiter.",
+                exp_am: "አብዛኛዎቹ አስቴሮይዶች በምህዋራቸው በማርስ እና በጁፒተር መካከል ባለው የአስቴሮይድ ቀበቶ ውስጥ ይገኛሉ።"
+            },
+            {
+                id: 7, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What is a meteoroid called after it survives its transit through the atmosphere and strikes the Earth's surface?",
+                opts: ["Meteorite", "Meteor", "Shooting Star", "Comet"], ans: 0,
+                exp_en: "When meteoroids survive their trip through earth's atmosphere and land on the earth's surface, they are called meteorites.",
+                exp_am: "ሜቲዮሮይዶች የምድርን ከባቢ አየር አልፈው መሬት ላይ ሲያርፉ ሜቲዮራይትስ (meteorites) በመባል ይጠራሉ።"
+            },
+            {
+                id: 8, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Which specific term describes the true shape of the Earth?",
+                opts: ["Perfect Sphere", "Oblate Spheroid / Geoid", "Flat Disc", "Conical Shape"], ans: 1,
+                exp_en: "Earth is an oblate spheroid (spherical) shape, bulging in the middle and flattened at the poles.",
+                exp_am: "የምድር ቅርጽ ፍጹም ክብ ሳይሆን በዘንጎቹ ላይ ትንሽ ጠፍጣፋ የሆነ ኦብሌት ስፌሮይድ (ጂኦይድ) ነው።"
+            },
+            {
+                id: 9, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What physical evidence proves the Earth is not flat when watching a ship approach the harbor?",
+                opts: ["The whole ship is seen at the same time", "The funnel or mast is seen first, then the hull", "The ship gets smaller as it approaches", "The ship moves backward first"], ans: 1,
+                exp_en: "When a ship approaches land, its funnel or mast is seen first and then the hull, proving curvature.",
+                exp_am: "አንድ መርከብ ወደ ወደብ ሲቃረብ መጀመሪያ የላይኛው ክፍሉ (ፉነል ወይም ማስት) ቀጥሎም የታችኛው አካሉ መታየቱ ምድር ክብ መሆኗን ያረጋግጣል።"
+            },
+            {
+                id: 10, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What is the exact term used to define the movement of the Earth spinning on its own imaginary axis?",
+                opts: ["Rotation", "Revolution", "Precession", "Gravitational Pull"], ans: 0,
+                exp_en: "Rotation is the movement of the earth on its axis, taking about 24 hours.",
+                exp_am: "ሮቴሽን (Rotation) ምድር በገዛ ዘንጓ ዙሪያ የምታደርገው ሽክርክሪት ሲሆን 24 ሰዓት ይፈጅባታል።"
+            },
+            {
+                id: 11, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "How long does it take for the Earth to complete one full revolution around the Sun?",
+                opts: ["24 hours", "30 days", "365 ¼ days", "12 hours"], ans: 2,
+                exp_en: "Time for one revolution is 365 ¼ days or one year.",
+                exp_am: "ምድር በፀሐይ ዙሪያ አንድ ጊዜ ለመዞር 365 ከሩብ ቀናት (አንድ ዓመት) ይፈጅባታል።"
+            },
+            {
+                id: 12, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "Which of the following is caused by the Earth's rotation?",
+                opts: ["The changing of seasons", "Day and night", "Varying length of day and night in a year", "Solar eclipse"], ans: 1,
+                exp_en: "Rotation of the Earth causes day and night, as half of the earth faces the sun and half faces away.",
+                exp_am: "የምድር በዘንጓ ዙሪያ መሽከርከር የቀን እና የማታ መፈራረቅን ያስከትላል።"
+            },
+            {
+                id: 13, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What are the four core subsystems (external components) of the Earth's physical environment?",
+                opts: ["Crust, Mantle, Core, Inner Core", "Lithosphere, Hydrosphere, Biosphere, Atmosphere", "Troposphere, Stratosphere, Mesosphere, Thermosphere", "Oxygen, Silicon, Aluminum, Magnesium"], ans: 1,
+                exp_en: "The physical environment of the earth is divided into the lithosphere (land), hydrosphere (water), biosphere (living things), and atmosphere (air).",
+                exp_am: "የምድር አካላዊ ከባቢ በአራት ንዑሳን ክፍሎች ይከፈላል፤ እነሱም፡ ሊቶስፌር (መሬት)፣ ሃይድሮስፌር (ውሃ)፣ ባዮስፌር (ሕይወት ያላቸው) እና አትሞስፌር (አየር) ናቸው።"
+            },
+            {
+                id: 14, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "The SIAL layer of the continental crust is rich in which two elements?",
+                opts: ["Silicon and Aluminum", "Silicon and Magnesium", "Nickel and Iron", "Sodium and Potassium"], ans: 0,
+                exp_en: "Major constituent elements of the continental crust are Silica (Si) and Aluminum (Al) and thus termed as SIAL.",
+                exp_am: "የየብስ ቅርፊት (continental crust) ዋና ዋና ንጥረ ነገሮች ሲሊካ እና አሉሚኒየም በመሆናቸው ሲያል (SIAL) ይባላል።"
+            },
+            {
+                id: 15, unit: "Unit 1: Physical Characteristics of the Earth",
+                q: "What are the major rocks forming the crust of the earth categorized by mode of formation?",
+                opts: ["Solid, Liquid, Gas", "Igneous, Sedimentary, Metamorphic", "Basalt, Granite, Marble", "Sial, Sima, Nife"], ans: 1,
+                exp_en: "On the basis of their mode of formation, rocks are classified into igneous, sedimentary, and metamorphic.",
+                exp_am: "ከተፈጠሩበት ሁኔታ በመነሳት ዓለቶች በሶስት ይከፈላሉ፤ እነሱም፡ እሳተ-ገሞራማ (igneous)፣ ረገጣማ (sedimentary) እና ተለዋዋጭ (metamorphic) ዓለቶች ናቸው።"
+            },
+
+            // UNIT 2: Human Evolution and World Population (Questions 16 - 30)
+            {
+                id: 16, unit: "Unit 2: Human Evolution and World Population",
+                q: "Who explained the evolutionary process of humans scientifically in his historic works?",
+                opts: ["Charles Darwin", "Herodotus", "Cosmas Indicopleustes", "Fremnatos"], ans: 0,
+                exp_en: "Charles Darwin (1809-1882) explained about the evolutionary process.",
+                exp_am: "ቻርለስ ዳርዊን (1809-1882) ስለ ሰው ልጅ የዝግመተ-ለውጥ (evolution) ሳይንሳዊ ሂደት አብራርቷል።"
+            },
+            {
+                id: 17, unit: "Unit 2: Human Evolution and World Population",
+                q: "Where was the famous early hominid fossil of Lucy (Dinknesh) discovered in 1974?",
+                opts: ["Olduvai Gorge, Tanzania", "Hadar, Afar Region, Ethiopia", "Melka-Kunture, Ethiopia", "Taung, South Africa"], ans: 1,
+                exp_en: "The fossil remains of Australopithecus Afarensis, known as Lucy or Dinknesh, was found in 1974 at Hadar, in the Afar region, Ethiopia.",
+                exp_am: "ሉሲ ወይም ድንቅነሽ በመባል የሚታወቀው የኦስትራሎፒተከስ አፋረንሲስ ቅሪተ አካል በ1974 ዓ.ም በአፋር ክልል ሐዳር ውስጥ ተገኘ።"
+            },
+            {
+                id: 18, unit: "Unit 2: Human Evolution and World Population",
+                q: "What does the name 'Homo habilis' literally translate to?",
+                opts: ["Handy human being", "Upright walking human being", "Wise human being", "Southern ape"], ans: 0,
+                exp_en: "The Homo habilis is considered the 'handy human being' because they were able to make tools.",
+                exp_am: "‘ሆሞ ሃቢሊስ’ (Homo habilis) ማለት ‘ብልሃተኛው ወይም እጅ-አመቺው ሰው’ ማለት ሲሆን መሣሪያዎችን መሥራት የሚችል ዝርያ ነበር።"
+            },
+            {
+                id: 19, unit: "Unit 2: Human Evolution and World Population",
+                q: "Which species of the Genus Homo was the first to master the use of fire and migrate out of Africa?",
+                opts: ["Homo habilis", "Homo erectus", "Homo sapiens", "Australopithecus"], ans: 1,
+                exp_en: "Homo erectus (upright walking human being) was the first human being to master the use of fire and the earliest species to migrate from Africa.",
+                exp_am: "ሆሞ ኢሬክተስ (Homo erectus) እሳትን መጠቀም የለመደ እና ከአፍሪካ ወደ ሌሎች የዓለም ክፍሎች የተሰደደ የመጀመሪያው የሰው ዝርያ ነው።"
+            },
+            {
+                id: 20, unit: "Unit 2: Human Evolution and World Population",
+                q: "Anatomically modern humans belong to which species?",
+                opts: ["Homo sapiens", "Homo erectus", "Homo habilis", "Australopithecus Afarensis"], ans: 0,
+                exp_en: "Modern human beings belong to the species called Homo sapiens (wise human being).",
+                exp_am: "ዘመናዊ የሰው ልጆች ‘ሆሞ ሳፒያንስ’ (አስተዋይ ወይም አዋቂው ሰው) በሚባለው ዝርያ ውስጥ ይመደባሉ።"
+            },
+            {
+                id: 21, unit: "Unit 2: Human Evolution and World Population",
+                q: "What is meant by the demographic concept of 'population explosion'?",
+                opts: ["A sudden increase in birth rates", "Rapid and dramatic growth rate of the world population", "A sudden massive increase in the death rate", "The relocation of population by force"], ans: 1,
+                exp_en: "Rapid and dramatic growth rate of the world population is known as population explosion.",
+                exp_am: "የዓለም ሕዝብ ቁጥር በአጭር ጊዜ ውስጥ በከፍተኛ ሁኔታ ማደግ ‘የሕዝብ ቁጥር ፍንዳታ’ (population explosion) ይባላል።"
+            },
+            {
+                id: 22, unit: "Unit 2: Human Evolution and World Population",
+                q: "What formula is used to calculate the population doubling time?",
+                opts: ["Doubling Time = 70 / growth rate", "Doubling Time = Birth Rate - Death Rate", "Doubling Time = Growth Rate * 100", "Doubling Time = Total Population / Land Area"], ans: 0,
+                exp_en: "Population doubling time is calculated using the formula: 70 divided by the growth rate.",
+                exp_am: "የሕዝብ ቁጥር እጥፍ የሚሆንበትን ጊዜ ለማስላት '70 ሲካፈል ለሕዝብ ዕድገት መጠን' የተባለውን ቀመር እንጠቀማለን።"
+            },
+            {
+                id: 23, unit: "Unit 2: Human Evolution and World Population",
+                q: "How many years will it take a country with a 2% population growth rate to double its population?",
+                opts: ["35 years", "70 years", "50 years", "140 years"], ans: 0,
+                exp_en: "Using the formula 70 / growth rate: 70 / 2 = 35 years.",
+                exp_am: "በቀመሩ መሠረት፡ 70 ሲካፈል ለ 2 እኩል ይሆናል 35 ዓመታት ይፈጃል።"
+            },
+            {
+                id: 24, unit: "Unit 2: Human Evolution and World Population",
+                q: "According to the results of the census counts, what was the trend of Ethiopia's population growth rate between 1984 and 2007?",
+                opts: ["It increased from 1.0% to 3.1%", "It declined slightly from 3.1% to 2.6%", "It remained completely static", "It dropped to 0.2%"], ans: 1,
+                exp_en: "According to censuses, there was a slight decline in the population growth rate, changing from 3.1% in 1984 to 2.9% in 1994, and to 2.6% in 2007.",
+                exp_am: "በሕዝብ ቆጠራ ውጤቶች መሠረት የኢትዮጵያ የሕዝብ ዕድገት መጠን ከ3.1% (በ1984) ወደ 2.9% (በ1994) ከዚያም ወደ 2.6% (በ2007) መጠነኛ ቅናሽ አሳይቷል።"
+            },
+            {
+                id: 25, unit: "Unit 2: Human Evolution and World Population",
+                q: "If the number of live births in a population of 50,000,000 was 150,000 in a year, what is the Crude Birth Rate (CBR)?",
+                opts: ["3.0 per 1,000 people", "15.0 per 1,000 people", "30.0 per 1,000 people", "0.3 per 1,000 people"], ans: 0,
+                exp_en: "BR = (B / P) * 1000 = (150,000 / 50,000,000) * 1000 = 3 births per 1000 people per year.",
+                exp_am: "የልደት መጠን (CBR) = (ጠቅላላ ልደት ሲካፈል ለጠቅላላ ሕዝብ) ሲባዛ በ 1,000 = (150,000 / 50,000,000) * 1,000 = 3 ልደቶች በየሺህ ሰው።"
+            },
+            {
+                id: 26, unit: "Unit 2: Human Evolution and World Population",
+                q: "What does the age dependency ratio (ADR) show?",
+                opts: ["The proportion of males to females", "The ratio of working age population to non-working age dependents", "The ratio of rural to urban population", "The number of migrants leaving the country"], ans: 1,
+                exp_en: "Age dependency ratio (ADR) is the relationship between the working (15-64) and the non-working (0-14 and 65+) dependent population.",
+                exp_am: "የጥገኝነት ጥምርታ (ADR) በሥራ ላይ ባለው ዕድሜ (15-64) እና ጥገኛ በሆኑት (ከ0-14 እና ከ65 በላይ) የዕድሜ ክልሎች መካከል ያለውን ዝምድና ያሳያል።"
+            },
+            {
+                id: 27, unit: "Unit 2: Human Evolution and World Population",
+                q: "Which of the following is considered a key 'push factor' for migration?",
+                opts: ["Better job opportunities", "Civil war, political instability, and harsh climate", "Favorable weather", "Good welfare services"], ans: 1,
+                exp_en: "Push factors impose pressure on people to migrate, which include poor employment, civil war, and harsh climate.",
+                exp_am: "ገፊ ምክንያቶች (Push factors) ሰዎች አካባቢያቸውን ለቀው እንዲሰደዱ የሚያስገድዱ ሲሆኑ፤ የሥራ እጥነት፣ ጦርነትና አስቸጋሪ የአየር ንብረትን ያካትታሉ።"
+            },
+            {
+                id: 28, unit: "Unit 2: Human Evolution and World Population",
+                q: "What is the difference between an 'emigrant' and an 'immigrant'?",
+                opts: ["An emigrant leaves a country; an immigrant enters a country", "An emigrant enters a country; an immigrant leaves a country", "Emigrants only move to cities; immigrants move to rural areas", "There is no difference between them"], ans: 0,
+                exp_en: "An emigrant is a person leaving one country to live in another, while an immigrant is a person entering a country from another.",
+                exp_am: "ስደተኛ (emigrant) አገሩን ጥሎ ወደ ሌላ አገር የሚሄድ ሲሆን፤ ገቢ ስደተኛ (immigrant) ደግሞ ወደ አዲስ አገር የሚገባ ሰው ነው።"
+            },
+            {
+                id: 29, unit: "Unit 2: Human Evolution and World Population",
+                q: "Which area is recognized as one of the three major densely populated population clusters in the world?",
+                opts: ["The Canadian Arctic Tundra", "Peninsular Europe", "The Sahara Desert", "The Amazon Rainforest"], ans: 1,
+                exp_en: "The three main belts of high population density are the Asiatic population belt, Peninsular Europe, and North-eastern North America.",
+                exp_am: "በዓለም ላይ ሶስቱ ዋና ዋና የሕዝብ ብዛት ክምችቶች የሚገኙት፡ በእስያ የሕዝብ ቀበቶ፣ በአውሮፓ ባሕረ-ሰላጤ (Peninsular Europe) እና በሰሜን አሜሪካ ሰሜን ምስራቅ ክፍሎች ነው።"
+            },
+            {
+                id: 30, unit: "Unit 2: Human Evolution and World Population",
+                q: "What makes road transport generally advantageous over other modes of land transport?",
+                opts: ["It can carry heavy bulk cargos like petroleum cheaper than trains", "It provides door-to-door services and operates on cheap public highways", "It is the fastest mode of travel over oceans", "It does not require any engines to run"], ans: 1,
+                exp_en: "Road transport provides door-to-door services and operates on public highways that do not require expensive terminals.",
+                exp_am: "የመንገድ ትራንስፖርት ከቤት እስከ ቤት አገልግሎት መስጠቱ እና ውድ ተርሚናሎችን የማይጠይቅ የሕዝብ መንገዶችን መጠቀም መቻሉ ዋነኛ ጠቀሜታው ነው።"
+            },
+
+            // UNIT 3: Human and Natural Resources (Questions 31 - 45)
+            {
+                id: 31, unit: "Unit 3: Human and Natural Resources",
+                q: "How does natural vegetation and fertile soil positively affect human population distribution?",
+                opts: ["By discouraging large settlements", "By encouraging high population concentration", "By causing heavy acid rain", "By promoting rapid industrial automation"], ans: 1,
+                exp_en: "Favorable climate, fertile soil, and adequate water supply positively influence population concentration.",
+                exp_am: "ምቹ የአየር ንብረት፣ ለም አፈር እና በቂ የውሃ አቅርቦት ሰዎች በብዛት በአንድ አካባቢ እንዲሰፍሩ ያበረታታሉ።"
+            },
+            {
+                id: 32, unit: "Unit 3: Human and Natural Resources",
+                q: "What is meant by the 'carrying capacity' of an environment?",
+                opts: ["The maximum weight a truck can carry", "The number of people a region can support without environmental degradation", "The thickness of the Earth's crust", "The speed of the wind in a specific zone"], ans: 1,
+                exp_en: "Carrying capacity is the maximum population size of a species that an environment can sustain indefinitely without degrading.",
+                exp_am: "የአካባቢ የመሸከም አቅም (Carrying capacity) ማለት አንድ አካባቢ ሳይጎዳ እና ሳይደቅቅ ሊደግፈው የሚችለው ከፍተኛው የሕዝብ ቁጥር ነው።"
+            },
+            {
+                id: 33, unit: "Unit 3: Human and Natural Resources",
+                q: "Which country successfully introduced a strict 'One-Child Policy' to regulate overpopulation in 1979?",
+                opts: ["Ethiopia", "China", "France", "Romania"], ans: 1,
+                exp_en: "In 1979, the Chinese government introduced the one-child policy to control rapid population growth.",
+                exp_am: "በ1979 እ.ኤ.አ ቻይና ፈጣን የሕዝብ ቁጥር ዕድገትን ለመግታት ‘የአንድ ልጅ ፖሊሲ’ (one-child policy) አስተዋውቃ ነበር።"
+            },
+            {
+                id: 34, unit: "Unit 3: Human and Natural Resources",
+                q: "What is a 'pro-natalist' population policy?",
+                opts: ["A policy that aims to reduce birth rates and slow population growth", "A policy that aims to increase birth rates and promote population growth", "A policy that bans any type of migration", "A policy that promotes rapid urban resettlement"], ans: 1,
+                exp_en: "A pro-natalist population policy is a policy which aims to increase birth rate and rate of population growth.",
+                exp_am: "ልደትን የሚያበረታታ ፖሊሲ (Pro-natalist) የውልደት መጠንን እና የሕዝብ ዕድገትን ለመጨመር ያለመ የሕዝብ ፖሊሲ ነው።"
+            },
+            {
+                id: 35, unit: "Unit 3: Human and Natural Resources",
+                q: "Which of the following is categorized as a renewable natural resource?",
+                opts: ["Coal", "Wind energy", "Petroleum", "Natural gas"], ans: 1,
+                exp_en: "Resources that can replace themselves naturally after use are called renewable resources (e.g. wind, sunlight).",
+                exp_am: "ከተጠቀሙባቸው በኋላ በተፈጥሮ ራሳቸውን መተካት የሚችሉ ሀብቶች ታዳሽ ሀብቶች (እንደ የንፋስ ኃይል፣ የፀሐይ ብርሃን) ይባላሉ።"
+            },
+            {
+                id: 36, unit: "Unit 3: Human and Natural Resources",
+                q: "Which gemstone, chemically a hydrated form of silica, was discovered in Wollo, Ethiopia in the early 1990s?",
+                opts: ["Opal", "Diamond", "Gold", "Coal"], ans: 0,
+                exp_en: "Opal is a hydrated amorphous form of silica first discovered in Ethiopia in Wollo (Amhara region) in the early 1990s.",
+                exp_am: "ኦፓል (Opal) በውሃ የተዋሃደ የሲሊካ ዝርያ ሲሆን በኢትዮጵያ ለመጀመሪያ ጊዜ በ1990ዎቹ መጀመሪያ በወሎ (በአማራ ክልል) ተገኘ።"
+            },
+            {
+                id: 37, unit: "Unit 3: Human and Natural Resources",
+                q: "What are major factors causing natural resource degradation in Ethiopia?",
+                opts: ["Agro-forestry and reforestation", "Population pressure, resettlement, and agricultural expansion", "Using wind energy instead of coal", "Applying multi-story vertical city buildings"], ans: 1,
+                exp_en: "In Ethiopia, natural resources are degraded due to population pressure, resettlement, agricultural expansion, and rapid urbanization.",
+                exp_am: "በኢትዮጵያ የተፈጥሮ ሀብቶች መራቆት ዋና ምክንያቶች፡ የሕዝብ ግፊት፣ የሰፈራ ፕሮግራሞች፣ የግብርና መስፋፋት እና ፈጣን የከተማ ዕድገት ናቸው።"
+            },
+            {
+                id: 38, unit: "Unit 3: Human and Natural Resources",
+                q: "How does resettlement program affect forest resources at the destination areas?",
+                opts: ["It increases forest cover density", "It causes deforestation due to clearing land for houses and farming", "It protects rare wildlife from extinction", "It stops the soil erosion completely"], ans: 1,
+                exp_en: "Resettlement causes deforestation because households clear dense forests to get productive farmlands and build homes.",
+                exp_am: "የሰፈራ ፕሮግራሞች አርሶ አደሮች ለእርሻ እና ለመኖሪያ የሚሆን ጥቅጥቅ ያሉ ደኖችን ስለሚጨፈጭፉ የደን መመናመንን ያስከትላሉ።"
+            },
+            {
+                id: 39, unit: "Unit 3: Human and Natural Resources",
+                q: "What is 'agro-forestry'?",
+                opts: ["Clearing forests to create big industrial parks", "A land-use system where trees are grown among agricultural crops", "Using chemical pesticides extensively on farms", "Digging deep holes for minerals"], ans: 1,
+                exp_en: "Agro-forestry is an ecologically based natural resource management system where trees are integrated on farms.",
+                exp_am: "አግሮ-ፎሬስትሪ (Agro-forestry) በግብርና ሰብሎች መካከል ዛፎችን አንድ ላይ የማልማት ዘዴ ነው።"
+            },
+            {
+                id: 40, unit: "Unit 3: Human and Natural Resources",
+                q: "Which of the following is classified as a non-renewable natural resource?",
+                opts: ["Sunlight", "Water", "Petroleum", "Air"], ans: 2,
+                exp_en: "Non-renewable resources exist in limited supply and cannot be replaced once used (e.g. petroleum, coal).",
+                exp_am: "ታዳሽ ያልሆኑ ሀብቶች በተወሰነ መጠን የሚገኙ እና አንዴ ጥቅም ላይ ከዋሉ በኋላ ሊተኩ የማይችሉ ናቸው (ለምሳሌ፡ ነዳጅ/ፔትሮሊየም)።"
+            },
+            {
+                id: 41, unit: "Unit 3: Human and Natural Resources",
+                q: "What is 'social forestry'?",
+                opts: ["Forestry managed by animals", "Growing trees for the benefit of local communities and environmental protection", "Clearing trees for commercial real estate", "Extracting opal minerals in Wollo"], ans: 1,
+                exp_en: "Social forestry involves management and protection of forests with the purpose of helping environmental and social development.",
+                exp_am: "ማኅበራዊ ደን ልማት (Social forestry) የአካባቢውን ማኅበረሰብ ተጠቃሚ ለማድረግና አካባቢን ለመጠበቅ ዛፎችን የማልማትና የመንከባከብ ተግባር ነው።"
+            },
+            {
+                id: 42, unit: "Unit 3: Human and Natural Resources",
+                q: "Which of the following is a primary driver of agricultural expansion in Ethiopia?",
+                opts: ["High supply of manufactured goods", "Rapidly growing population requiring more food", "Decreased use of farm tools", "Strict conservation of forest lands"], ans: 1,
+                exp_en: "Population growth increases demand for food, forcing agricultural expansion into forest lands.",
+                exp_am: "ፈጣን የሕዝብ ቁጥር ዕድገት ተጨማሪ የምግብ ፍላጎት ስለሚፈጥር የግብርና እርሻዎችን ወደ ደን መሬቶች ለማስፋፋት ያስገድዳል።"
+            },
+            {
+                id: 43, unit: "Unit 3: Human and Natural Resources",
+                q: "How does rapid and unplanned urbanization impact natural resources?",
+                opts: ["It helps to naturally conserve wild animals", "It leads to deforestation and intensive quarrying of construction minerals", "It increases soil fertility", "It keeps the environment free of wastes"], ans: 1,
+                exp_en: "Urbanization leads to land conversion, extensive deforestation, and extraction of building materials like sand and gravel.",
+                exp_am: "ፈጣን የከተማ መስፋፋት የደን መጨፍጨፍን፣ ለእርሻ የሚሆን የላላ አሸዋ እና ድንጋይ ማውጣትን ያባብሳል።"
+            },
+            {
+                id: 44, unit: "Unit 3: Human and Natural Resources",
+                q: "Why is water considered a renewable resource?",
+                opts: ["Because it cycle-replenishes itself through precipitation", "Because it cannot be polluted by chemical wastes", "Because it is strictly solid at all temperatures", "Because humans can synthesize it artificially"], ans: 0,
+                exp_en: "Water is renewable because it undergoes the hydrologic cycle (precipitation and evaporation) which naturally cleans and replaces it.",
+                exp_am: "ውሃ በየጊዜው በዝናብ እና በትነት ዑደት (hydrologic cycle) ውስጥ ስለሚያልፍ ታዳሽ የተፈጥሮ ሀብት ነው።"
+            },
+            {
+                id: 45, unit: "Unit 3: Human and Natural Resources",
+                q: "What is the ultimate environmental consequence of overgrazing?",
+                opts: ["Increased soil organic nutrient content", "Soil erosion and desertification", "Rapid afforestation of grasslands", "Increased water table recharge"], ans: 1,
+                exp_en: "Overgrazing strips land of vegetation cover, making soil highly vulnerable to erosion and desertification.",
+                exp_am: "ከመጠን በላይ ግጦሽ (overgrazing) የመሬትን ዕፅዋት ስለሚጨርስ ለአፈር መሸርሸር እና ለበረሃማነት ይዳርጋል።"
+            },
+
+            // UNIT 4: Ancient Civilizations and Medieval History (Questions 46 - 60)
+            {
+                id: 46, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What was the ruler of Sumerian city-states in Mesopotamia called?",
+                opts: ["Pharaoh", "Lugal", "Nomarch", "Sultan"], ans: 1,
+                exp_en: "The rulers of the Sumerian city-states were absolute kings called lugals.",
+                exp_am: "የሱሜሪያን የከተማ-ግዛቶች ፍጹም ገዥዎች የሆኑት ነገሥታት ሉጋልስ (lugals) በመባል ይጠሩ ነበር።"
+            },
+            {
+                id: 47, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What system of writing was developed by Sumerian civilization in Mesopotamia?",
+                opts: ["Hieroglyphics", "Cuneiform", "Logographic", "Geez"], ans: 1,
+                exp_en: "The Sumerians developed one of the world's earliest systems of writing called Cuneiform.",
+                exp_am: "ሱሜሪያውያን ኩኒፎርም (Cuneiform) የተባለውን የዓለማችንን ቀደምት የፅሕፈት ዘዴ ፈጠሩ።"
+            },
+            {
+                id: 48, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "The ruins of Mohenjo-Daro and Harappa belong to which ancient civilization?",
+                opts: ["Mesopotamia", "Ancient India (Indus Valley)", "Ancient China", "Greco-Roman"], ans: 1,
+                exp_en: "Harappa and Mohenjo-Daro were the two major planned cities of the Indus valley civilization in India.",
+                exp_am: "ሃራፓ (Harappa) እና ሞሄንጆ-ዳሮ (Mohenjo-Daro) በሕንድ የኢንዱስ ሸለቆ ስልጣኔ ሁለት ትላልቅ ከተሞች ነበሩ።"
+            },
+            {
+                id: 49, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "Which religion founded by Siddhartha Gautama teaches that life is full of suffering caused by desire?",
+                opts: ["Hinduism", "Buddhism", "Christianity", "Islam"], ans: 1,
+                exp_en: "Buddhism was founded by Siddhartha Gautama (Buddha) around 500 B.C. in India.",
+                exp_am: "ቡድሂዝም (Buddhism) በሲድሃርታ ጎታማ (ቡድሃ) በ500 ዓ.ዓ አካባቢ በሕንድ የተመሰረተ ሃይማኖት ነው።"
+            },
+            {
+                id: 50, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What was the earliest Chinese dynasty to emerge along the Huang Ho (Yellow) River?",
+                opts: ["Shang Dynasty", "Chou Dynasty", "Han Dynasty", "Ming Dynasty"], ans: 0,
+                exp_en: "Ancient Chinese civilization first emerged along the Huang Ho (Yellow) River under the Shang dynasty around 1700 B.C.",
+                exp_am: "የጥንት ቻይና ስልጣኔ መጀመሪያ የተነሳው በHuang Ho (ቢጫው) ወንዝ ሸለቆ በሻንግ ሥርወ-መንግሥት (Shang dynasty) ጊዜ ነው።"
+            },
+            {
+                id: 51, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "Who was the most respected and influential philosopher in Chinese history whose ideas are known as Confucianism?",
+                opts: ["Socrates", "Confucius", "Plato", "Aristotle"], ans: 1,
+                exp_en: "Confucius (551-479 B.C.) was the most respected Chinese philosopher; his philosophy is known as Confucianism.",
+                exp_am: "ኮንፊሺየስ (551-479 ዓ.ዓ) በቻይና ታሪክ ውስጥ ከፍተኛ ተደማጭነት የነበረው ፈላስፋ ሲሆን ፍልስፍናውም ኮንፊሺያኒዝም ይባላል።"
+            },
+            {
+                id: 52, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What type of government in ancient Greece is characterized by power being in the hands of a small, wealthy elite?",
+                opts: ["Democracy", "Oligarchy", "Monarchy", "Republic"], ans: 1,
+                exp_en: "Oligarchy is a type of government in which power is in the hands of a small, wealthy elite.",
+                exp_am: "ኦሊጋርኪ (Oligarchy) ጥቂት ባለሀብቶች ወይም ባለሥልጣናት ሥልጣንን ሙሉ በሙሉ የሚቆጣጠሩበት የፓለቲካ ሥርዓት ነው።"
+            },
+            {
+                id: 53, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What did the ancient Greeks call their city-states?",
+                opts: ["Polis", "Nomes", "Sultanates", "Empires"], ans: 0,
+                exp_en: "The Greek city-states were called Polis. Athens and Sparta were the two most famous.",
+                exp_am: "የጥንት ግሪክ ከተማ-ግዛቶች ፖሊስ (Polis) ይባሉ ነበር። አቴንስና ስፓርታ ታዋቂዎቹ ነበሩ።"
+            },
+            {
+                id: 54, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "Who is traditionally honored as the 'Father of Medicine' in the history of science?",
+                opts: ["Socrates", "Hippocrates", "Herodotus", "Plato"], ans: 1,
+                exp_en: "Hippocrates was a Greek physician known as the 'Father of Medicine' for establishing ethics and medical methods.",
+                exp_am: "ሂፖክራተስ (Hippocrates) ዘመናዊ የሕክምና ሥነ-ምግባርንና ዘዴዎችን በመዘርጋቱ ‘የሕክምና አባት’ በመባል ይታወቃል።"
+            },
+            {
+                id: 55, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What form of government, established by Romans in 509 B.C., allows citizens to elect representatives to run the state?",
+                opts: ["Absolute Monarchy", "Republic", "Oligarchy", "Direct Democracy"], ans: 1,
+                exp_en: "The Romans established a Republic, a form of government in which power is held by the people and their elected representatives.",
+                exp_am: "ሮማውያን ሪፐብሊክ (Republic) የተባለውን የፓለቲካ ሥርዓት የመሰረቱ ሲሆን፤ ሕዝቡ በወካዮቹ አማካኝነት አገርን የሚያስተዳድርበት ሥርዓት ነው።"
+            },
+            {
+                id: 56, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "Who was the Roman Emperor that issued the 'Edict of Milan', granting complete religious tolerance to Christians?",
+                opts: ["Constantine", "Theodosius", "Julius Caesar", "Augustus"], ans: 0,
+                exp_en: "Emperor Constantine issued the Edict of Milan, granting religious toleration and freedom of worship to all citizens.",
+                exp_am: "የሮማው ንጉሥ ቆስጠንጢኖስ (Constantine) የ ሚላን አዋጅን (Edict of Milan) በማውጣት ለክርስቲያኖች የሃይማኖት ነፃነት ሰጠ።"
+            },
+            {
+                id: 57, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "Which legal text compiled under the Eastern Roman Empire summarized and preserved ancient Roman laws?",
+                opts: ["Justinian Code", "Hammurabi Code", "Twelve Tables", "Sumerian Tablet"], ans: 0,
+                exp_en: "Emperor Justinian I of the Byzantine Empire compiled and organized ancient Roman laws, known as the Justinian Code.",
+                exp_am: "የባይዛንታይን ንጉሥ ጀስቲኒያን የጥንት የሮማውያንን ሕጎች በማደራጀት ጀስቲኒያን ኮድ (Justinian Code) የተባለውን ሕግ አወጣ።"
+            },
+            {
+                id: 58, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What were the 'Crusades' in medieval history?",
+                opts: ["Trade expeditions to West Africa", "Religious wars between Christian Europe and Seljuk Turks over Jerusalem", "Invasions of China by the Huns", "Farming reforms in Rome"], ans: 1,
+                exp_en: "The Crusades were a series of religious wars between Christian Europe and Muslim Seljuk Turks to secure the holy land of Jerusalem.",
+                exp_am: "ክሩሴዶች (Crusades) በክርስቲያን አውሮፓውያንና በሙስሊም ቱርኮች መካከል ቅድስት አገር ኢየሩሳሌምን ለመቆጣጠር የተደረጉ ሃይማኖታዊ ጦርነቶች ነበሩ።"
+            },
+            {
+                id: 59, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "The most famous ancient Roman amphitheater built for gladiator games is called what?",
+                opts: ["Coliseum", "Parthenon", "Hagia Sophia", "Ziggurat"], ans: 0,
+                exp_en: "The most famous amphitheater (outdoor arena) in Rome was called the Coliseum.",
+                exp_am: "በሮም ከተማ ውስጥ የሚገኘው ታዋቂው የውጪ ስታዲየም ኮሊሲየም (Coliseum) በመባል ይታወቃል።"
+            },
+            {
+                id: 60, unit: "Unit 4: Ancient Civilizations and Medieval History",
+                q: "What is the holy book of Islam containing the revelations to Prophet Mohammed?",
+                opts: ["Bible", "Quran", "Vedas", "Torah"], ans: 1,
+                exp_en: "The Muslim holy book is known as the Quran.",
+                exp_am: "የሙስሊሞች ቅዱስ መጽሐፍ ቁርዓን (Quran) በመባል ይታወቃል።"
+            },
+
+            // UNIT 5: Ancient History of Africa (Questions 61 - 70)
+            {
+                id: 61, unit: "Unit 5: Ancient History of Africa",
+                q: "Which ancient historian famously described Egypt as 'the gift of the Nile'?",
+                opts: ["Socrates", "Herodotus", "Cosmas", "Plato"], ans: 1,
+                exp_en: "The ancient Greek historian Herodotus said that Egypt was 'the gift of the Nile'.",
+                exp_am: "የጥንት ግሪክ ታሪክ ጸሐፊ ሄሮዶተስ ግብፅን ‘የናይል ስጦታ’ (gift of the Nile) ብሎ ጠርቷታል።"
+            },
+            {
+                id: 62, unit: "Unit 5: Ancient History of Africa",
+                q: "Who were the lowest and most oppressed social class in ancient Egyptian society?",
+                opts: ["Craftsmen", "Viziers", "Peasants", "Priests"], ans: 2,
+                exp_en: "The lower class of ancient Egypt was made up of poor peasants, who were the most oppressed and performed corvee labor.",
+                exp_am: "በጥንት ግብፅ ዝቅተኛውና በጣም የተጨቆነው የኅብረተሰብ ክፍል ድሆች ገበሬዎች (peasants) ነበሩ።"
+            },
+            {
+                id: 63, unit: "Unit 5: Ancient History of Africa",
+                q: "Which famous Egyptian female pharaoh sent a historic commercial voyage to the land of Punt?",
+                opts: ["Cleopatra", "Queen Hatshepsut", "Nefertiti", "Mentewab"], ans: 1,
+                exp_en: "The well-known Egyptian voyage to the land of Punt was sent by Queen Hatshepsut.",
+                exp_am: "ወደ ፑንት ምድር ታሪካዊ የንግድ ጉዞ የላከችው ታዋቂዋ የግብፅ ንግሥት ሐትሸፕሱት (Queen Hatshepsut) ትባላለች።"
+            },
+            {
+                id: 64, unit: "Unit 5: Ancient History of Africa",
+                q: "What are the administrative provinces of ancient Egypt called?",
+                opts: ["Polis", "Nomes", "Sultanates", "Lugals"], ans: 1,
+                exp_en: "Ancient Egypt was divided into 42 provinces called 'nomes', each governed by a nomarch.",
+                exp_am: "ጥንታዊት ግብፅ ‘ኖምስ’ (nomes) በሚባሉ 42 አስተዳደራዊ ክፍሎች የተከፈለች ነበረች።"
+            },
+            {
+                id: 65, unit: "Unit 5: Ancient History of Africa",
+                q: "What was the primary paper-like material used for writing in ancient Egypt?",
+                opts: ["Parchment", "Papyrus", "Clay tablets", "Animal skins"], ans: 1,
+                exp_en: "The Egyptians introduced sheets of papyrus, a paper-like substance, for writing.",
+                exp_am: "ግብፃውያን ለመጻፍ የሚጠቀሙበት ከፓፒረስ ተክል የሚዘጋጅ እንደ ወረቀት ያለ ቁሳቁስ ነበር።"
+            },
+            {
+                id: 66, unit: "Unit 5: Ancient History of Africa",
+                q: "Where was the historic Kingdom of Nubia (Kush) located relative to Egypt?",
+                opts: ["To the East, along the Red Sea", "To the South of Egypt, in modern Sudan", "To the West, in Libya", "Beyond the Mediterranean Sea"], ans: 1,
+                exp_en: "Nubia (Kush) was located in the South of Egypt in present-day Sudan along the Nile River.",
+                exp_am: "ኖቢያ ወይም ኩሽ (Kush) ከግብፅ በስተደቡብ በዛሬዋ ሱዳን ግዛት ውስጥ በናይል ወንዝ ዳርቻ ላይ ይገኝ ነበር።"
+            },
+            {
+                id: 67, unit: "Unit 5: Ancient History of Africa",
+                q: "What event ended the Nubian (Kushite) rule over Egypt in about 670 B.C.?",
+                opts: ["Aksumite conquest by Ezana", "Assyrian invasion of Egypt", "Greek conquest by Alexander", "The building of Giza pyramids"], ans: 1,
+                exp_en: "The Nubian rule over Egypt ended in about 670 BC when the Assyrians invaded Egypt and drove them out.",
+                exp_am: "የኩሽ ነገሥታት በግብፅ ላይ የነበራቸው አገዛዝ ያከተመው በ670 ዓ.ዓ አሦራውያን (Assyrians) ግብፅን ወረው ሲያባርሯቸው ነው።"
+            },
+            {
+                id: 68, unit: "Unit 5: Ancient History of Africa",
+                q: "The period when Meroe served as capital is often referred to as the 'golden age' of Kush because of what technology?",
+                opts: ["Introduction of silk weaving", "Smelting and forging of iron weapons and tools", "Construction of concrete high-rise palaces", "Minting of gold coins with Greek scripts"], ans: 1,
+                exp_en: "During the Meroitic period, the Nubians developed an iron industry, making iron tools and weapons that made them powerful.",
+                exp_am: "በሜሮይ ስልጣኔ (Meroetic civilization) ዘመን ኖቢያውያን የብረት ማቅለጥ ኢንዱስትሪን በማስፋፋት የብረት መሣሪያዎችን ይሠሩ ነበር።"
+            },
+            {
+                id: 69, unit: "Unit 5: Ancient History of Africa",
+                q: "Which kingdom's rise led to the eventual destruction and collapse of Meroe in 350 A.D.?",
+                opts: ["The Roman Empire", "The Aksumite state under King Ezana", "The Persian Empire", "The Assyrian Kingdom"], ans: 1,
+                exp_en: "About 350 AD the Aksumite king Ezana invaded and ended Meroe.",
+                exp_am: "በ350 ዓ.ም አካባቢ የክርስቲያኑ የአክሱም ንጉሥ ኢዛና (Ezana) ሜሮይን በመውረር ስልጣኔዋን አጠፋ።"
+            },
+            {
+                id: 70, unit: "Unit 5: Ancient History of Africa",
+                q: "What was the capital of the Old Kingdom of Egypt?",
+                opts: ["Memphis", "Thebes", "Alexandria", "Cairo"], ans: 0,
+                exp_en: "The capital of the Old Kingdom was Memphis, while during the Middle and New Kingdoms, it was Thebes.",
+                exp_am: "የጥንቷ ግብፅ የቀድሞው መንግሥት (Old Kingdom) ዋና ከተማ ሜምፊስ (Memphis) ነበረች።"
+            },
+
+            // UNIT 6: States and Peoples of Ancient and Medieval Ethiopia (Questions 71 - 85)
+            {
+                id: 71, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "What are the two ancient written documents that provide detailed information about the Aksumite state?",
+                opts: ["The Holy Bible and Holy Quran", "The Periplus of the Erythrean Sea and Christian Topography", "The Justinian Code and Twelve Tables", "The Histories of Herodotus and Homer's Odyssey"], ans: 1,
+                exp_en: "The Periplus of the Erythrean Sea and a book entitled Christian Topography are two main documents providing details about Aksum.",
+                exp_am: "ስለ አክሱም ታሪክ የሚገልጹት ሁለት ዋና ዋና ሰነዶች፡ የኤርትራ ባሕር መሪ (Periplus of the Erythrean Sea) እና ክርስቲያናዊ መልክዓ-ምድር (Christian Topography) ናቸው።"
+            },
+            {
+                id: 72, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "According to the 'Periplus of the Erythrean Sea', who was the first named king of Aksum?",
+                opts: ["Ezana", "Zoscales", "Caleb", "Kaleb"], ans: 1,
+                exp_en: "According to the Periplus of the Erythrean Sea, the king of Aksum was called Zoscales.",
+                exp_am: "የኤርትራ ባሕር መሪ (Periplus) መጽሐፍ እንደሚገልጸው የአክሱም ንጉሥ ዞስካሌስ (Zoscales) ይባል ነበር።"
+            },
+            {
+                id: 73, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Under which Aksumite king was Christianity adopted as the official state religion in 330 A.D.?",
+                opts: ["King Kaleb", "King Ezana", "King Armah", "King Gebre Meskel"], ans: 1,
+                exp_en: "Christianity was introduced to Aksum during the reign of King Ezana around 330 AD.",
+                exp_am: "በንጉሥ ኢዛና (Ezana) ዘመነ-መንግሥት በ330 ዓ.ም አካባቢ ክርስትና የአክሱም ብሔራዊ ሃይማኖት ሆነ።"
+            },
+            {
+                id: 74, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Who was the Syrian youth responsible for converting King Ezana and became the first Bishop of Ethiopia?",
+                opts: ["Abune Tekle Haymanot", "Fremnatos (Abba Salama)", "Yared", "Merera"], ans: 1,
+                exp_en: "The one responsible in converting King Ezana was a young Syrian named Fremnatos (Abba Salama), who became the first Bishop.",
+                exp_am: "ንጉሥ ኢዛናን ወደ ክርስትና የለወጠው ፍሬምናጦስ (አባ ሰላማ) የተባለው ሶሪያዊ ሲሆን የመጀመሪያው ጳጳስ ሆነ።"
+            },
+            {
+                id: 75, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Which group of monks arrived in the late 5th century A.D. to spread Christianity among the masses and translate the Bible into Geez?",
+                opts: ["The Twelve Apostles", "The Nine Saints", "The Templar Knights", "The Jesuit Missionaries"], ans: 1,
+                exp_en: "The Nine Saints arrived in the late 5th century A.D., built churches, translated the Bible into Geez, and spread the faith.",
+                exp_am: "በ5ኛው ክፍለ ዘመን መገባደጃ የመጡት ተስዓቱ ቅዱሳን (Nine Saints) ክርስትናን በማስፋፋት መጽሐፍ ቅዱስን ወደ ግዕዝ ተረጎሙ።"
+            },
+            {
+                id: 76, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Who was the founder of the Agaw-led Zagwe Dynasty around 1150 A.D.?",
+                opts: ["Yekuno-Amlak", "Merera (Mera Takla Haymanot)", "Yetbarek", "Lalibela"], ans: 1,
+                exp_en: "The Zagwe dynasty was founded by Agaw people, and the founder was Merera (Mera Takla Haymanot) around 1150 AD.",
+                exp_am: "በ1150 ዓ.ም አካባቢ በኩሽ ተናጋሪ የአገው ሕዝቦች የተመሰረተውን የዛግዌ ሥርወ-መንግሥት የመሰረተው መረራ (மேራ ተክለሃይማኖት) ነው።"
+            },
+            {
+                id: 77, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "What is the primary architectural feature of the churches built by King Lalibela at Roha?",
+                opts: ["They were built out of timber logs", "They are monolithic, chiseled out of a single rock", "They are decorated with Islamic calligraphy", "They were built as giant pyramid structures"], ans: 1,
+                exp_en: "The eleven churches of Lalibela are monolithic, meaning they were chiseled out of a single, continuous living rock.",
+                exp_am: "የላሊበላ አብያተ ክርስቲያናት ሞኖሊቲክ (ከአንድ ወጥ ድንጋይ የተቀረጹ) በመሆናቸው ይታወቃሉ።"
+            },
+            {
+                id: 78, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Who overthrew the last Zagwe king Yetbarek in 1270 A.D., claiming to restore the 'Solomonic Dynasty'?",
+                opts: ["Fasiledes", "Yekuno-Amlak", "Zara Yacob", "Amda Seyon"], ans: 1,
+                exp_en: "In 1270, Yekuno-Amlak overthrew the last Zagwe king Yetbarek, establishing the Solomonic dynasty.",
+                exp_am: "በ1270 ዓ.ም ይኩኖ-አምላክ (Yekuno-Amlak) የመጨረሻውን የዛግዌ ንጉሥ ይትባረክን በመጣል የሰለሞናዊ ሥርወ-መንግሥትን መሰረተ።"
+            },
+            {
+                id: 79, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Which early Islamic Sultanate in Ethiopia was founded in 896/7 A.D. by the Makhzumite Dynasty?",
+                opts: ["Sultanate of Ifat", "Sultanate of Shewa", "Sultanate of Dahlak", "Sultanate of Adal"], ans: 1,
+                exp_en: "The earliest Islamic Sultanate was the Sultanate of Shewa, founded around 896/7 A.D. by the Makhzumite dynasty.",
+                exp_am: "በኢትዮጵያ ቀደምቱ እስላማዊ ሱልጣኔት በ896/7 ዓ.ም በማክዙማይት ሥርወ-መንግሥት የተመሰረተው የሸዋ ሱልጣኔት ነው።"
+            },
+            {
+                id: 80, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Which ruling dynasty governed the powerful medieval Sultanate of Ifat?",
+                opts: ["Makhzumite Dynasty", "Walasma Dynasty", "Solomonic Dynasty", "Yejju Dynasty"], ans: 1,
+                exp_en: "The Sultanate of Ifat was ruled by the Walasma Dynasty, founded by Umar Walasma.",
+                exp_am: "የይፋት ሱልጣኔት (Sultanate of Ifat) በወላስማ ሥርወ-መንግሥት (Walasma Dynasty) ይመራ ነበር።"
+            },
+            {
+                id: 81, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Where was the historical Oromo center of origin located, from which their 16th-century movement started?",
+                opts: ["Adafa, Lasta", "Madda Walabu", "Adulis, Red Sea", "Harar Plateau"], ans: 1,
+                exp_en: "According to studies, the Oromo place of origin is Madda Walabu, located on the Bale-Sidamo borderland.",
+                exp_am: "የኦሮሞ ሕዝብ መነሻ አካባቢ በባሌና ሲዳሞ አዋሳኝ የሚገኘው መዳ ወላቡ (Madda Walabu) የተባለው ስፍራ ነው።"
+            },
+            {
+                id: 82, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "In the Gada system, who is elected as the civilian leader and spokesman of the assembly (Chaffee)?",
+                opts: ["Abba Dula", "Abba Boku / Abba Gada", "Abba Sera", "Qallu"], ans: 1,
+                exp_en: "In the Gada system, Abba Boku (Abba Gada) acts as the civilian leader and spokesman of the assembly (Chaffee).",
+                exp_am: "በገዳ ሥርዓት ውስጥ አባ ቦኩ ወይም አባ ገዳ (Abba Gada) የሲቪል መሪ እና የጉባኤው (ጫፌ) ቃል-አቀባይ ነው።"
+            },
+            {
+                id: 83, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "What does the Oromo term 'Guddifacha' refer to?",
+                opts: ["A system of military training for youngsters", "An adoption system where an Oromo family adopts a child", "The ritual performance to the sky god Waqa", "A legal code compiled by Abba Sera"], ans: 1,
+                exp_en: "Guddifacha is an Oromo system of adoption where an Oromo family adopts an individual, giving them full rights.",
+                exp_am: "ጉዲፈቻ (Guddifacha) አንድ የኦሮሞ ቤተሰብ ሌላ ልጅን እንደ ልጅ አድርጎ የሚያሳድግበትና ሙሉ መብት የሚሰጥበት ባህላዊ ሥርዓት ነው።"
+            },
+            {
+                id: 84, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "What were the Ethiopian Muslim merchants in northern Ethiopia called during the Gondarine period?",
+                opts: ["Afkala", "Jabarti", "Negadras", "Walasma"], ans: 1,
+                exp_en: "The Muslim merchants of northern Ethiopia were known as the Jabarti.",
+                exp_am: "በሰሜን ኢትዮጵያ የነበሩት ሙስሊም ነጋዴዎች ጀበርቲ (Jabarti) በመባል ይታወቃሉ።"
+            },
+            {
+                id: 85, unit: "Unit 6: States and Peoples of Ancient and Medieval Ethiopia",
+                q: "Which coin, imported in the late 18th century, served as a key silver currency in Ethiopian long-distance trade?",
+                opts: ["The SIAL bronze coin", "Maria Theresa Thaler", "The Aksumite gold coin", "The Ottoman Lira"], ans: 1,
+                exp_en: "The Maria Theresa Thaler was a silver coin named after the Austrian queen used as a medium of exchange.",
+                exp_am: "ማሪያ ቴሬዛ (Maria Theresa) በ18ኛው ክፍለ ዘመን መገባደጃ ላይ ወደ አገር ውስጥ የገባና ለንግድ አገልግሎት የዋለ የብር ሳንቲም ነው።"
+            },
+
+            // UNIT 7: Contemporary Global Issues (Questions 86 - 100)
+            {
+                id: 86, unit: "Unit 7: Contemporary Global Issues",
+                q: "What are the three major categories of environmental pollution?",
+                opts: ["Organic, Inorganic, Synthetic", "Water, Air, and Land pollution", "Carbon monoxide, Methane, CFC", "Deforestation, Overgrazing, Resettlement"], ans: 1,
+                exp_en: "There are three major types of pollutions: water, air, and land pollutions.",
+                exp_am: "ሶስቱ ዋና ዋና የብክለት (pollution) አይነቶች፡ የውሃ፣ የአየር እና የመሬት ብክለት ናቸው።"
+            },
+            {
+                id: 87, unit: "Unit 7: Contemporary Global Issues",
+                q: "Which agricultural inputs are considered primary contributors to water pollution?",
+                opts: ["Tractors and metal ploughs", "Chemical fertilizers, herbicides, and pesticides", "Organic compost and cattle dung", "Drip irrigation pipes"], ans: 1,
+                exp_en: "Agricultural pollutants include chemicals such as fertilizers, herbicides, and insecticides.",
+                exp_am: "የግብርና ብክለቶች፡ ሰው ሰራሽ ማዳበሪያዎች፣ የአረም ማጥፊያዎችና ፀረ-ተባይ ኬሚካሎችን ያካትታሉ።"
+            },
+            {
+                id: 88, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is the single most significant greenhouse gas responsible for human-induced global warming?",
+                opts: ["Oxygen", "Carbon dioxide / Carbon monoxide", "Nitrogen", "Argon"], ans: 1,
+                exp_en: "Carbon dioxide emissions from burning fossil fuels are the primary driver of global warming.",
+                exp_am: "ነዳጅ በማቃጠል የሚለቀቀው ካርቦን ዳይኦክሳይድ (CO2) ለዓለም ሙቀት መጨመር ዋነኛው ምክንያት ነው።"
+            },
+            {
+                id: 89, unit: "Unit 7: Contemporary Global Issues",
+                q: "Which chemical family, used in old cooling systems, is the primary cause of ozone layer depletion?",
+                opts: ["Nitrogen oxides", "Chlorofluorocarbons (CFCs)", "Carbonic acid", "Methane gas"], ans: 1,
+                exp_en: "Chemicals known as Chlorofluorocarbons (CFCs), used in refrigerators and air conditioners, deplete the ozone layer.",
+                exp_am: "ክሎሮፍሎሮካርቦን (CFCs) የተባሉ በማቀዝቀዣዎችና ኤርኮንዲሽነሮች ውስጥ የሚገኙ ኬሚካሎች የኦዞን ንጣፍን ያሳሳሉ።"
+            },
+            {
+                id: 90, unit: "Unit 7: Contemporary Global Issues",
+                q: "Where is the ozone layer located within Earth's atmospheric layers?",
+                opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], ans: 1,
+                exp_en: "The ozone layer is found in the stratosphere, absorbing harmful ultraviolet radiation.",
+                exp_am: "የኦዞን ንጣፍ (ozone layer) የሚገኘው በስትራቶስፌር (stratosphere) የከባቢ አየር ክፍል ውስጥ ነው።"
+            },
+            {
+                id: 91, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is the process of recovering valuable materials from waste to make new products called?",
+                opts: ["Deforestation", "Recycling", "Composting", "Quarrying"], ans: 1,
+                exp_en: "Recycling is the process of reusing materials or recovering valuable materials from waste or scrap.",
+                exp_am: "ሪሳይክሊንግ (Recycling) ከቆሻሻ ውስጥ ጠቃሚ ቁሳቁሶችን መልሶ ጥቅም ላይ ማዋል ወይም አዲስ እቃ መሥራት ነው።"
+            },
+            {
+                id: 92, unit: "Unit 7: Contemporary Global Issues",
+                q: "What does the ecological term 'biodiversity' describe?",
+                opts: ["The total volume of water in the oceans", "The varieties of life and ecosystems on Earth", "The amount of carbon gas inside the soil", "The number of high-rise buildings in cities"], ans: 1,
+                exp_en: "Biodiversity is a term that describes the varieties of life on the Earth, including plants and animals.",
+                exp_am: "ብዝሃ-ሕይወት (Biodiversity) በምድር ላይ ያሉትን የሕይወት አይነቶች፣ ዕፅዋትና እንስሳትን ብዛት ይገልጻል።"
+            },
+            {
+                id: 93, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is 'afforestation'?",
+                opts: ["Clearing trees to build new highways", "Planting trees in areas where there were no previous trees", "Dumping solid industrial wastes in forests", "Moving rural households to urban center"], ans: 1,
+                exp_en: "Afforestation is the planting of trees in areas where there was no previous tree cover.",
+                exp_am: "አፎሬስቴሽን (Afforestation) ቀደም ሲል የደን ሽፋን ባልነበራቸው አካባቢዎች ላይ ዛፎችን የመትከል ሂደት ነው።"
+            },
+            {
+                id: 94, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is 'reforestation'?",
+                opts: ["Burning down local forests for farmland", "Planting trees on land where forest cover was removed", "Exporting rare wood materials abroad", "Using chemicals to clear weeds on pastures"], ans: 1,
+                exp_en: "Reforestation is the process of planting trees on land where forests were removed.",
+                exp_am: "ሪፎሬስቴሽን (Reforestation) ደኖች በጠፉባቸው አካባቢዎች ላይ መልሶ ዛፎችን የመትከልና የማልማት ተግባር ነው።"
+            },
+            {
+                id: 95, unit: "Unit 7: Contemporary Global Issues",
+                q: "How does uncontrolled population growth affect environmental resources?",
+                opts: ["It increases forest cover naturally", "It increases pressure on arable lands, causing depletion of resources", "It keeps the air completely pure of carbon", "It decreases the rate of soil erosion"], ans: 1,
+                exp_en: "Uncontrolled population increases pressure on resources, leading to deforestation, land degradation, and pollution.",
+                exp_am: "ቁጥጥር ያልተደረገበት የሕዝብ ዕድገት በተፈጥሮ ሀብቶች ላይ ከፍተኛ ግፊት በመፍጠር ለደን መጨፍጨፍና ለአፈር መራቆት ይዳርጋል።"
+            },
+            {
+                id: 96, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is the defining characteristic of terrorism?",
+                opts: ["Voluntary trade between diverse nations", "Deliberate use of violence targeting civilians for political aims", "Providing aid to drought-affected areas", "Adopting orphans through Guddifacha"], ans: 1,
+                exp_en: "Terrorism is commonly understood as the act of violence that targets civilians in the pursuit of political or ideological aims.",
+                exp_am: "ሽብርተኝነት (Terrorism) የፓለቲካ ወይም ርዕዮተ-ዓለማዊ ግቦችን ለማሳካት ሲባል በሰላማዊ ሰዎች ላይ ሆን ተብሎ የሚፈጸም የጥቃት ተግባር ነው።"
+            },
+            {
+                id: 97, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is the legal definition of 'child trafficking'?",
+                opts: ["Supporting local school programs with funds", "Illegally recruiting, transporting, or harboring a person under 18 for exploitation", "Providing free healthcare services to infants", "Allowing children to participate in the Chaffee assembly"], ans: 1,
+                exp_en: "Child trafficking is defined as recruiting, transporting, or harboring any person under 18 years old for exploitation.",
+                exp_am: "የሕፃናት ዝውውር (Child trafficking) ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ሕፃናትን ለብዝበዛ ዓላማ በሕገ-ወጥ መንገድ መመልመልና ማዘዋወር ነው።"
+            },
+            {
+                id: 98, unit: "Unit 7: Contemporary Global Issues",
+                q: "What is ground-level greenhouse gas produced from decaying organic waste in open landfills?",
+                opts: ["Oxygen", "Methane", "Nitrogen", "Argon"], ans: 1,
+                exp_en: "Methane is released from decaying organic matter such as waste dumps, animal dungs, and farm lands.",
+                exp_am: "ሚቴን (Methane) በቆሻሻ መጣያ ቦታዎችና በፋንድያ ውስጥ ከሚበሰብሱ ኦርጋኒክ ቁሶች የሚለቀቅ ጋዝ ነው።"
+            },
+            {
+                id: 99, unit: "Unit 7: Contemporary Global Issues",
+                q: "What local environmental challenge is associated with Addis Ababa's historic open landfill at 'Koshe'?",
+                opts: ["Extensive seismic activity", "Accidental fires and heavy emissions of methane gas", "Flooding from rising ocean tides", "Severe lack of soil organic content"], ans: 1,
+                exp_en: "The 'Koshe' landfill receives Addis Ababa's waste and regularly emits methane gas, which can cause accidental fires.",
+                exp_am: "የአዲስ አበባው ‘ቆሼ’ የቆሻሻ መጣያ አካባቢ በየጊዜው የሚቴን ጋዝ ስለሚለቅ ለድንገተኛ ቃጠሎዎች መነሻ ይሆናል።"
+            },
+            {
+                id: 100, unit: "Unit 7: Contemporary Global Issues",
+                q: "Which environmental strategy aims to reduce plastic wastes by encouraging vertical city structures?",
+                opts: ["Applying upward growth of urban centers rather than horizontal spread", "Expanding agricultural fields into dense forests", "Using persistent chemical fertilizers", "Clearing mountains for residential real estates"], ans: 0,
+                exp_en: "Applying upward growing of urban centers rather than spreading horizontally preserves agricultural land and natural environments.",
+                exp_am: "ከተሞችን ወደ ጎን ከማስፋፋት ይልቅ ወደ ላይ ቁመት (upward growth) እንዲያድጉ ማድረግ የእርሻ መሬትንና አካባቢን ለመጠበቅ ይረዳል።"
+            }
+        ];
+
+        // Track user's choices
+        // Each entry: { selected: null|0-3, isCorrect: null|bool, score: 0|1 }
+        let userResponses = Array(quizData.length).fill(null).map(() => ({
+            selected: null,
+            isCorrect: null,
+            score: 0
+        }));
+
+        // Initial setup
+        window.onload = function () {
+            // Load previous results from localStorage
+            renderSubmissionsTable();
+        };
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const idInput = document.getElementById('student-id').value.trim();
+
+            if (!nameInput || !idInput) {
+                showModal("Missing Credentials", "Please fill in your Full Name and ID Number to initiate the national examination.", "fa-solid fa-id-card-clip", "bg-red-100", "text-red-700", [{ text: "Okay" }]);
+                return;
+            }
+
+            studentName = nameInput;
+            studentID = idInput;
+
+            // Update DOM headers
+            document.getElementById('display-student-name').innerText = studentName;
+            document.getElementById('student-tag').classList.remove('hidden');
+
+            // Switch Screen
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            // Render Navigator Grid Map
+            buildNavigatorGrid();
+
+            // Load first question
+            loadQuestion(0);
+        }
+
+        function buildNavigatorGrid() {
+            const grid = document.getElementById('questions-grid');
+            grid.innerHTML = "";
+            for (let i = 0; i < quizData.length; i++) {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${i}`;
+                btn.className = "w-full py-1.5 rounded text-xs font-bold border transition-all text-center flex items-center justify-center";
+                btn.innerText = i + 1;
+                btn.onclick = () => jumpToQuestion(i);
+                grid.appendChild(btn);
+            }
+            updateGridStatuses();
+        }
+
+        function updateGridStatuses() {
+            for (let i = 0; i < quizData.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                if (!btn) continue;
+
+                const resp = userResponses[i];
+
+                // Default state
+                let bg = "bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+
+                if (i === activeIndex) {
+                    bg = "bg-blue-600 text-white border-blue-600 font-extrabold ring-2 ring-blue-300";
+                } else if (resp.selected !== null) {
+                    if (resp.isCorrect) {
+                        bg = "bg-green-500 text-white border-green-500 font-bold hover:bg-green-600";
+                    } else {
+                        bg = "bg-red-500 text-white border-red-500 font-bold hover:bg-red-600";
+                    }
+                }
+                btn.className = `w-full py-1.5 rounded text-xs font-bold border transition-all text-center flex items-center justify-center ${bg}`;
+            }
+
+            // Update badge
+            const done = userResponses.filter(r => r.selected !== null).length;
+            document.getElementById('answered-badge').innerText = `${done}/100 Done`;
+        }
+
+        function loadQuestion(index) {
+            // Cancel voice
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            activeIndex = index;
+            const q = quizData[activeIndex];
+
+            // Render details
+            document.getElementById('active-unit-badge').innerText = q.unit;
+            document.getElementById('question-index-display').innerText = `Question ${activeIndex + 1} of ${quizData.length}`;
+            document.getElementById('question-text').innerText = q.q;
+
+            // Render progress bar
+            const pct = ((activeIndex + 1) / quizData.length) * 100;
+            document.getElementById('question-progress').style.width = `${pct}%`;
+
+            // Render choices
+            const container = document.getElementById('choices-container');
+            container.innerHTML = "";
+
+            const labels = ["A", "B", "C", "D"];
+            const savedResp = userResponses[activeIndex];
+
+            q.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-5 py-3.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 font-medium text-sm transition-all flex items-start gap-3 outline-none";
+                
+                const letterSpan = `<span class="bg-slate-100 border text-slate-700 font-bold rounded-md w-6 h-6 shrink-0 flex items-center justify-center text-xs uppercase">${labels[idx]}</span>`;
+                btn.innerHTML = `${letterSpan} <span class="flex-grow pt-0.5">${opt}</span>`;
+
+                if (savedResp.selected !== null) {
+                    // locked state styles
+                    btn.disabled = true;
+                    if (idx === q.ans) {
+                        btn.classList.add('correct-choice');
+                        btn.innerHTML = `<span class="bg-green-600 border border-green-700 text-white font-bold rounded-md w-6 h-6 shrink-0 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span> <span class="flex-grow pt-0.5">${opt}</span>`;
+                    } else if (idx === savedResp.selected) {
+                        btn.classList.add('wrong-choice');
+                        btn.innerHTML = `<span class="bg-red-600 border border-red-700 text-white font-bold rounded-md w-6 h-6 shrink-0 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></span> <span class="flex-grow pt-0.5">${opt}</span>`;
+                    }
+                } else {
+                    btn.onclick = () => selectChoice(idx);
+                }
+                container.appendChild(btn);
+            });
+
+            // Handle panel explanation display
+            const expPanel = document.getElementById('explanation-panel');
+            if (savedResp.selected !== null) {
+                document.getElementById('exp-en').innerText = q.exp_en;
+                document.getElementById('exp-am').innerText = q.exp_am;
+                expPanel.classList.remove('hidden');
+            } else {
+                expPanel.classList.add('hidden');
+            }
+
+            // Adjust navigation control states
+            document.getElementById('prev-btn').disabled = (activeIndex === 0);
+            document.getElementById('skip-btn').disabled = (activeIndex === quizData.length - 1);
+
+            // Update statuses and grids
+            updateGridStatuses();
+
+            // Automatically narrate question if enabled
+            if (isVoiceEnabled) {
+                // Slower speaking rate wait to let rendering settle
+                setTimeout(speakActiveQuestion, 300);
+            }
+        }
+
+        function selectChoice(choiceIdx) {
+            const q = quizData[activeIndex];
+            const isCorrect = (choiceIdx === q.ans);
+
+            userResponses[activeIndex] = {
+                selected: choiceIdx,
+                isCorrect: isCorrect,
+                score: isCorrect ? 1 : 0
+            };
+
+            // Re-render to apply locked styling and explanation
+            loadQuestion(activeIndex);
+
+            // Optional: Speak the explanation in British accent if correct/wrong
+            if (isVoiceEnabled && 'speechSynthesis' in window) {
+                setTimeout(() => {
+                    const phrase = isCorrect ? "Excellent! That is correct. " : "That choice is incorrect. ";
+                    const explanationText = phrase + q.exp_en;
+                    const utterance = new SpeechSynthesisUtterance(explanationText);
+                    const voices = window.speechSynthesis.getVoices();
+                    const gbVoice = voices.find(v => v.lang.includes('GB') || v.lang.includes('UK'));
+                    if (gbVoice) utterance.voice = gbVoice;
+                    window.speechSynthesis.speak(utterance);
+                }, 1000);
+            }
+        }
+
+        function jumpToQuestion(index) {
+            loadQuestion(index);
+        }
+
+        function navigatePrev() {
+            if (activeIndex > 0) {
+                loadQuestion(activeIndex - 1);
+            }
+        }
+
+        function navigateNext() {
+            if (activeIndex < quizData.length - 1) {
+                loadQuestion(activeIndex + 1);
+            }
+        }
+
+        function triggerSubmitConfirmation() {
+            const totalAnswered = userResponses.filter(r => r.selected !== null).length;
+            const remaining = quizData.length - totalAnswered;
+
+            let desc = `You have answered ${totalAnswered} of 100 questions. `;
+            if (remaining > 0) {
+                desc += `There are still ${remaining} unattempted questions remaining. Are you sure you want to submit your final papers?`;
+            } else {
+                desc += `All questions have been evaluated. Would you like to finalize and record your scores?`;
+            }
+
+            showModal(
+                "Submit Examination?", 
+                desc, 
+                "fa-solid fa-circle-question", 
+                "bg-blue-100", 
+                "text-blue-700", 
+                [
+                    { text: "Keep Reviewing", class: "px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-sm transition-colors" },
+                    { text: "Yes, Submit", class: "px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm transition-colors", action: finalizeSubmission }
+                ]
+            );
+        }
+
+        function finalizeSubmission() {
+            // Cancel speech
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            const totalScore = userResponses.reduce((sum, item) => sum + item.score, 0);
+            const percentage = Math.round((totalScore / quizData.length) * 100);
+
+            // Populate Report Card
+            document.getElementById('report-student-name').innerText = studentName;
+            document.getElementById('report-student-id').innerText = studentID;
+            document.getElementById('report-score-fraction').innerText = `${totalScore} / 100`;
+            document.getElementById('report-score-percentage').innerText = `${percentage}%`;
+
+            // Record to Local Database
+            saveLocalRecord(studentName, studentID, totalScore, percentage);
+
+            // Switch Screen views
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('report-screen').classList.remove('hidden');
+
+            // Smooth scroll to top of window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // local storage helper functions
+        function saveLocalRecord(name, id, score, percent) {
+            let logs = [];
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                if (data) logs = JSON.parse(data);
+            } catch(e) {
+                console.error("Local storage read error", e);
+            }
+
+            const newLog = {
+                name: name,
+                id: id,
+                score: score,
+                percent: percent,
+                date: new Date().toLocaleString()
+            };
+
+            logs.push(newLog);
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+            } catch(e) {
+                console.error("Local storage save error", e);
+            }
+
+            renderSubmissionsTable();
+        }
+
+        function renderSubmissionsTable() {
+            const tbody = document.getElementById('submission-logs');
+            tbody.innerHTML = "";
+
+            let logs = [];
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                if (data) logs = JSON.parse(data);
+            } catch(e) {
+                console.error(e);
+            }
+
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-400 font-normal">No local submission records registered yet on this terminal.</td></tr>`;
+                return;
+            }
+
+            // Render sorted newest first
+            logs.reverse().forEach(log => {
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-100 hover:bg-slate-50 transition-colors";
+                row.innerHTML = `
+                    <td class="p-3 font-bold text-slate-900">${log.name}</td>
+                    <td class="p-3 text-slate-500">${log.id}</td>
+                    <td class="p-3 text-slate-700 font-bold">${log.score} / 100</td>
+                    <td class="p-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-extrabold ${log.percent >= 50 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${log.percent}%
+                        </span>
+                    </td>
+                    <td class="p-3 text-xs text-slate-400 font-normal">${log.date}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function clearSubmissions() {
+            showModal(
+                "Clear records?", 
+                "This action will wipe out all student attempt histories saved on this terminal. Do you want to proceed?", 
+                "fa-solid fa-triangle-exclamation", 
+                "bg-red-100", 
+                "text-red-700", 
+                [
+                    { text: "Cancel" },
+                    { text: "Proceed", class: "px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm transition-colors", action: () => {
+                        localStorage.removeItem(STORAGE_KEY);
+                        renderSubmissionsTable();
+                    }}
+                ]
+            );
+        }
+
+        // Email dispatch tool
+        function sendScoresEmail() {
+            const totalScore = userResponses.reduce((sum, item) => sum + item.score, 0);
+            const percentage = Math.round((totalScore / quizData.length) * 100);
+
+            const emailAddress = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Grade 7 Social Studies National Exam Result: ${studentName} (${studentID})`);
+            
+            // Build text-based encrypted review content summary of all 100 items
+            let summaryText = `--------------------------------------------------\n`;
+            summaryText += `NATIONAL STANDARDIZED ASSESSMENT GRADE SHEETS\n`;
+            summaryText += `--------------------------------------------------\n`;
+            summaryText += `Student Name  : ${studentName}\n`;
+            summaryText += `Registration  : ${studentID}\n`;
+            summaryText += `Total Score   : ${totalScore} / 100\n`;
+            summaryText += `Accuracy %    : ${percentage}%\n`;
+            summaryText += `Date Completed: ${new Date().toLocaleString()}\n`;
+            summaryText += `--------------------------------------------------\n\n`;
+
+            summaryText += `ITEMIZED EVALUATION PERFORMANCE LOG:\n`;
+            quizData.forEach((q, idx) => {
+                const resp = userResponses[idx];
+                const status = resp.selected === null ? "UNATTEMPTED" : (resp.isCorrect ? "CORRECT" : "INCORRECT");
+                const selectedLetter = resp.selected === null ? "N/A" : ["A", "B", "C", "D"][resp.selected];
+                const correctLetter = ["A", "B", "C", "D"][q.ans];
+                summaryText += `Question ${q.id}: [${status}] Chosen: ${selectedLetter} | Correct: ${correctLetter}\n`;
+            });
+
+            summaryText += `\nEnd of Student Exam Ledger Report.\n`;
+
+            const body = encodeURIComponent(summaryText);
+            
+            // Open user's mailing client pre-populated
+            window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            showModal(
+                "Restart Exam Session?", 
+                "Are you sure you want to discard your current answers and start a fresh session with a new student identification?", 
+                "fa-solid fa-arrows-rotate", 
+                "bg-yellow-100", 
+                "text-yellow-700", 
+                [
+                    { text: "Go Back" },
+                    { text: "Yes, Restart", class: "px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition-colors", action: () => {
+                        studentName = "";
+                        studentID = "";
+                        activeIndex = 0;
+                        userResponses = Array(quizData.length).fill(null).map(() => ({
+                            selected: null,
+                            isCorrect: null,
+                            score: 0
+                        }));
+
+                        // Reset Fields
+                        document.getElementById('student-name').value = "";
+                        document.getElementById('student-id').value = "";
+                        document.getElementById('student-tag').classList.add('hidden');
+
+                        // Switch screen back
+                        document.getElementById('report-screen').classList.add('hidden');
+                        document.getElementById('welcome-screen').classList.remove('hidden');
+                    }}
+                ]
+            );
+        }
+    </script>
+</body>
+</html>
